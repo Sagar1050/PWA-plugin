@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StockFlow | Premium Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts for typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Phosphor Icons for premium icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+<body>
+    <div class="background-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+    </div>
+    
+    <div class="app-container">
+        <header class="header">
+            <div class="logo">
+                <i class="ph-fill ph-trend-up"></i>
+                <h1>StockFlow</h1>
+            </div>
+            <div class="search-container">
+                <div class="search-input-wrapper">
+                    <i class="ph ph-magnifying-glass search-icon"></i>
+                    <input type="text" autocomplete="off" id="searchInput" placeholder="Search stocks (e.g., AAPL)...">
+                    <button class="clear-btn" id="clearBtn"><i class="ph ph-x"></i></button>
+                    <div class="loader-spinner" id="searchLoader"></div>
+                </div>
+                <div class="search-results-dropdown" id="searchResults">
+                    <!-- Results populated here -->
+                </div>
+            </div>
+        </header>
+
+        <main class="dashboard-content">
+            <div class="empty-state" id="emptyState">
+                <i class="ph ph-chart-line-up"></i>
+                <h2>Search for a stock to get started</h2>
+                <p>Enter a company name or ticker symbol to see real-time quotes.</p>
+            </div>
+            
+            <div class="active-stock-dashboard hidden" id="activeDashboard">
+                <div class="stock-header">
+                    <div class="stock-title">
+                        <h2 id="stockSymbol">AAPL</h2>
+                        <span class="stock-name" id="stockName">Apple Inc.</span>
+                    </div>
+                </div>
+                
+                <div class="quote-grid">
+                    <div class="quote-card primary">
+                        <span class="label">Current Price</span>
+                        <h3 id="currentPrice">$150.00</h3>
+                        <div class="price-change positive" id="priceChange">
+                            <i class="ph-bold ph-arrow-up-right"></i>
+                            <span id="priceChangeVal">$2.40 (1.62%)</span>
+                        </div>
+                    </div>
+                    <div class="quote-card">
+                        <span class="label">High (Today)</span>
+                        <h3 id="highPrice">$152.00</h3>
+                    </div>
+                    <div class="quote-card">
+                        <span class="label">Low (Today)</span>
+                        <h3 id="lowPrice">$148.50</h3>
+                    </div>
+                    <div class="quote-card">
+                        <span class="label">Open</span>
+                        <h3 id="openPrice">$149.00</h3>
+                    </div>
+                    <div class="quote-card">
+                        <span class="label">Previous Close</span>
+                        <h3 id="prevClose">$147.60</h3>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
