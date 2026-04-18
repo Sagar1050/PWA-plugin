@@ -119,10 +119,11 @@ async function selectStock(symbol, name) {
         const data = await response.json();
         
         // Finnhub returns {c: 0, d: null, dp: null, ...} for invalid symbols
-        if (data && data.c !== 0) {
+        // and returns {error: "..."} for premium or rate-limited stocks without access
+        if (response.ok && data && typeof data.c === 'number' && data.c !== 0) {
             updateDashboard(symbol, name, data);
         } else {
-            alert(`Could not retrieve quote for ${symbol}`);
+            alert(data.error || `Could not retrieve quote for ${symbol}`);
         }
     } catch (error) {
         console.error('Error fetching quote:', error);
